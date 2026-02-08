@@ -1,0 +1,15 @@
+{
+  "name": "ShortURL",
+  "short_name": "ShortURL",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/fluency/48/external-link.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    }
+  ]
+}

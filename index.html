@@ -8,6 +8,56 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
   <link rel="icon" type="image/png" href="https://img.icons8.com/fluency/48/external-link.png">
+  <meta name="description"
+    content="ShortURL is a fast, secure, and enterprise-grade URL shortener. Create, manage, and track your short links easily. Developed by Senior Software Engineer Subhaprakash Nayak." />
+  <meta name="keywords"
+    content="URL shortener, short url, shorturl, link management, URL analytics, short links, Node.js, Angular, MongoDB, Tailwind CSS, senior engineer portfolio" />
+  <meta name="author" content="Subhaprakash Nayak" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://shorturlbysuvh.netlify.app/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="ShortURL - Fast & Secure URL Shortener" />
+  <meta property="og:description"
+    content="Create, manage, and track your short links easily. Built with Node.js, Angular, and MongoDB." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shorturlbysuvh.netlify.app/" />
+  <meta property="og:image" content="https://img.icons8.com/fluency/48/external-link.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShortURL - Fast & Secure URL Shortener" />
+  <meta name="twitter:description"
+    content="Create, manage, and track short links easily. Developed by Subhaprakash Nayak." />
+  <meta name="twitter:image" content="https://img.icons8.com/fluency/48/external-link.png" />
+  <meta name="twitter:creator" content="@YourTwitterHandle" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://img.icons8.com/fluency/48/external-link.png" />
+
+  <!-- Theme color and web manifest for PWA / mobile UX -->
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <!-- Styles & Scripts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "ShortURL",
+        "url": "https://shorturlbysuvh.netlify.app/",
+        "description": "Fast, secure, and enterprise-grade URL shortener. Create, manage, and track short links easily.",
+        "publisher": {
+          "@type": "Person",
+          "name": "Subhaprakash Nayak"
+        }
+      }
+      </script>
+
+  <!-- Structured Data (JSON-LD) -->
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
 
@@ -204,6 +254,28 @@
       color: var(--text-main) !important;
       background-color: #ffffff !important;
     }
+
+    /* Mobile navigation: show vertical panel when .mobile-open is added to #mainNav */
+    @media (max-width: 768px) {
+      #mainNav.mobile-open {
+        display: flex !important;
+        flex-direction: column;
+        gap: 0.75rem;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--glass-bg);
+        border-bottom: 1px solid var(--glass-border);
+        padding: 1rem;
+        z-index: 40;
+      }
+
+      #mainNav.mobile-open .nav-link {
+        font-size: 14px;
+        padding: 0.5rem 0.25rem;
+      }
+    }
   </style>
 </head>
 
@@ -222,7 +294,7 @@
           class="text-cyan-400">URL</span></h1>
     </div>
     <div class="flex items-center gap-8">
-      <nav class="hidden md:flex space-x-8">
+      <nav id="mainNav" class="hidden md:flex space-x-8">
         <button onclick="navigate('home')" class="nav-link active-tab hover:text-cyan-400 transition">Home</button>
         <button onclick="navigate('features')" class="nav-link hover:text-white transition">Features</button>
         <button onclick="navigate('analytics')" class="nav-link hover:text-white transition">Analytics</button>
@@ -230,6 +302,11 @@
         <button onclick="navigate('roadmap')" class="nav-link hover:text-white transition">Roadmap</button>
         <button onclick="navigate('about')" class="nav-link hover:text-white transition text-cyan-400">About</button>
       </nav>
+      <!-- Mobile menu button -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded theme-toggle" onclick="toggleMobileMenu()"
+        aria-label="Toggle menu">
+        <i class="fas fa-bars text-cyan-400"></i>
+      </button>
       <div onclick="toggleTheme()" class="theme-toggle glass" id="theme-icon">
         <i class="fas fa-moon text-cyan-400"></i>
       </div>
@@ -312,11 +389,11 @@
       <div class="glass p-12 rounded-[2rem] border-white/10">
         <h3 class="text-3xl font-bold mb-8" style="color: var(--header-text)">Engagement Dashboard</h3>
         <div class="flex flex-col gap-4 mb-10">
-          <div class="flex gap-4">
+          <div class="flex flex-col md:flex-row gap-4">
             <input id="statsInput" type="text" placeholder="Short code (e.g. f761e82c)"
               class="flex-1 px-6 py-3 rounded-xl bg-slate-950 border border-slate-800 outline-none focus:border-cyan-500 text-white" />
             <button onclick="fetchAnalytics()"
-              class="bg-white text-slate-900 px-6 py-3 rounded-xl font-bold hover:bg-cyan-400 transition">Fetch
+              class="bg-white text-slate-900 px-6 py-3 rounded-xl font-bold hover:bg-cyan-400 transition w-full md:w-auto flex-shrink-0">Fetch
               Data</button>
           </div>
           <div id="analyticsLoader" class="hidden">
@@ -474,6 +551,7 @@
             </div>
             <img
               src="https://media.licdn.com/dms/image/v2/D4D03AQHjGLhR0H2QSg/profile-displayphoto-scale_400_400/B4DZjnsylGIEAg-/0/1756233938762?e=1772064000&v=beta&t=-6TPV89tggi5z_4He6hrTj58yZjUKS34aPUH1JUBCqU"
+              alt="Profile photo — Subhaprakash Nayak"
               class="profile-photo relative w-full aspect-square rounded-[2.5rem] object-cover border-2 border-white/10 shadow-2xl" />
           </div>
 
@@ -603,7 +681,7 @@
       <div class="flex items-center gap-4">
         <img
           src="https://media.licdn.com/dms/image/v2/D4D03AQHjGLhR0H2QSg/profile-displayphoto-scale_400_400/B4DZjnsylGIEAg-/0/1756233938762?e=1772064000&v=beta&t=-6TPV89tggi5z_4He6hrTj58yZjUKS34aPUH1JUBCqU"
-          class="w-10 h-10 rounded-full border border-white/20" />
+          alt="Profile photo small — Subhaprakash Nayak" class="w-10 h-10 rounded-full border border-white/20" />
         <div>
           <p class="text-sm font-bold leading-none" style="color: var(--header-text)">Subhaprakash Nayak</p>
           <div class="flex items-center gap-2 mt-1.5">
@@ -666,7 +744,25 @@
         const navBtns = document.querySelectorAll('.nav-link');
         navBtns.forEach(btn => { if (btn.innerText.toLowerCase() === page.toLowerCase()) btn.classList.add('active-tab'); });
       }
+      // Close mobile nav when navigating
+      const mainNav = document.getElementById('mainNav');
+      const mobileBtnIcon = document.querySelector('#mobileMenuBtn i');
+      if (mainNav && mainNav.classList.contains('mobile-open')) {
+        mainNav.classList.remove('mobile-open');
+        if (mobileBtnIcon) mobileBtnIcon.classList.replace('fa-times', 'fa-bars');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mainNav');
+      const btnIcon = document.querySelector('#mobileMenuBtn i');
+      if (!nav) return;
+      const opened = nav.classList.toggle('mobile-open');
+      if (btnIcon) {
+        if (opened) btnIcon.classList.replace('fa-bars', 'fa-times');
+        else btnIcon.classList.replace('fa-times', 'fa-bars');
+      }
     }
 
     async function createShortUrl() {
@@ -735,13 +831,20 @@
 
         const logEntries = document.getElementById('logEntries');
         logEntries.innerHTML = '';
-        if (Array.isArray(data.logs) && data.logs.length) {
-          data.logs.slice(0, 50).forEach(l => {
+        // API may return analytics in `analytics` or `logs` key — support both
+        const logs = Array.isArray(data.analytics) ? data.analytics : (Array.isArray(data.logs) ? data.logs : []);
+        if (logs.length) {
+          logs.slice(0, 50).forEach(l => {
             const d = document.createElement('div');
-            d.className = 'flex items-center justify-between bg-transparent p-2 rounded';
-            const time = l.time || l.ts || '';
-            const meta = `${time} • ${l.ip || ''} ${l.ua ? '• ' + (l.ua.split(' ')[0] || '') : ''}`;
-            d.innerHTML = `<div class="text-[10px] font-mono">${meta}</div><div class="text-[10px] font-mono text-cyan-400">${l.action || ''}</div>`;
+            d.className = 'flex flex-col sm:flex-row items-start sm:items-center justify-between bg-transparent p-2 rounded gap-2 sm:gap-0';
+            const rawTime = l.createdAt || l.time || l.ts || l.date || '';
+            const time = rawTime ? new Date(rawTime).toLocaleString() : '';
+            const ip = l.ip || l.ipAddress || '';
+            const ua = l.userAgent || l.ua || l.browser || '';
+            const referer = l.referer || l.referrer || '';
+            const left = `<div class="text-[10px] font-mono">${time} • ${ip} ${referer ? '• ' + referer : ''}</div>`;
+            const right = `<div class="text-[10px] font-mono text-cyan-400">${ua ? (ua.split(' ')[0]) : ''}</div>`;
+            d.innerHTML = left + right;
             logEntries.appendChild(d);
           });
         } else {
